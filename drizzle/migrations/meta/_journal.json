@@ -8,6 +8,13 @@
       "when": 1794724465676,
       "tag": "0000_secure_pantry_items",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796056275838,
+      "tag": "0001_restrict_pincodes_read",
+      "breakpoints": true
     }
   ]
 }
