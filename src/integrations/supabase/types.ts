@@ -23,6 +23,7 @@ export type Database = {
           reminder_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           done?: boolean
@@ -64,6 +65,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           doc_type?: Database["public"]["Enums"]["document_type"]
@@ -131,6 +133,7 @@ export type Database = {
           whatsapp_phone: string | null
           whatsapp_verified_at: string | null
         }
+        ComputedFields: never
         Insert: {
           birth_date?: string | null
           birth_year?: number | null
@@ -199,6 +202,7 @@ export type Database = {
           voice_note_path: string | null
           voice_note_seconds: number | null
         }
+        ComputedFields: never
         Insert: {
           card_style?: string
           channel?: Database["public"]["Enums"]["greeting_channel"]
@@ -282,6 +286,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -330,6 +335,7 @@ export type Database = {
           order_id: string
           status: Database["public"]["Enums"]["order_status"]
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -374,6 +380,7 @@ export type Database = {
           user_id: string
           vendor_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_paise: number
           created_at?: string
@@ -454,6 +461,7 @@ export type Database = {
           unit: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -498,6 +506,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_paise: number
           created_at?: string
@@ -552,6 +561,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           channel: string
@@ -597,6 +607,7 @@ export type Database = {
           longitude: number
           state: string
         }
+        ComputedFields: never
         Insert: {
           city: string
           code: string
@@ -641,6 +652,7 @@ export type Database = {
           push_enabled: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           alarm_sound?: string
@@ -711,6 +723,7 @@ export type Database = {
           user_agent: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -743,6 +756,7 @@ export type Database = {
           renotify_count: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -788,6 +802,7 @@ export type Database = {
           target: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           channel: string
           created_at?: string
@@ -825,6 +840,7 @@ export type Database = {
           status: Database["public"]["Enums"]["occurrence_status"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           acknowledged_at?: string | null
           created_at?: string
@@ -863,6 +879,7 @@ export type Database = {
           reminder_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           family_member_id: string
@@ -924,6 +941,7 @@ export type Database = {
           user_id: string
           vehicle_number: string | null
         }
+        ComputedFields: never
         Insert: {
           action_type?: string | null
           amount_paise?: number | null
@@ -1014,6 +1032,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_date: string
@@ -1051,6 +1070,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1074,6 +1094,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           badges?: string[]
           current_streak?: number
@@ -1104,6 +1125,7 @@ export type Database = {
           tag: string | null
           vendor_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -1161,6 +1183,7 @@ export type Database = {
           upi_id: string | null
           upi_payee_name: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           city?: string | null
@@ -1223,6 +1246,7 @@ export type Database = {
           url: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           family_member_id?: string | null

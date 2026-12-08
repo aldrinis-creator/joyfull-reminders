@@ -15,6 +15,13 @@
       "when": 1796056275838,
       "tag": "0001_restrict_pincodes_read",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796753666410,
+      "tag": "0002_restrict_pincode_directory_to_server",
+      "breakpoints": true
     }
   ]
 }
