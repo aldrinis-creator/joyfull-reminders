@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep the pincode directory server-only; the contact city lookup uses the privileged server client so browser users cannot enumerate the directory.
+- Use the shared Google Calendar URL helper for manual single-occurrence exports; UTC timed reminders and date-only all-day milestones avoid timezone shifts without requiring account access.

@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { GreetingComposer } from "@/components/GreetingComposer";
+import { GoogleCalendarButton } from "@/components/GoogleCalendarButton";
 import { dialNumber } from "@/components/RecipientActions";
 import { supabase } from "@/integrations/supabase/client";
 import { isValidPincode } from "@/lib/greetings";
@@ -170,6 +171,14 @@ function MemberPage() {
                         </p>
                       </div>
                       {age ? <span className="text-accent-800 text-[12px] font-semibold">{relativeDay(when)}</span> : null}
+                    </div>
+                    <div className="mt-3">
+                      <GoogleCalendarButton event={{
+                        title: date.title,
+                        date: date.recurring
+                          ? `${when.getFullYear()}-${String(when.getMonth() + 1).padStart(2, "0")}-${String(when.getDate()).padStart(2, "0")}`
+                          : date.event_date,
+                      }} />
                     </div>
                   </li>
                 );

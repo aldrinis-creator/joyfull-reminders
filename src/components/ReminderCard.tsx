@@ -15,6 +15,7 @@ import {
 import { RecipientList } from "@/components/RecipientActions";
 import { PayNowButtons } from "@/components/PayNowButtons";
 import { ShareReminderButtons } from "@/components/ShareReminderButtons";
+import { GoogleCalendarButton } from "@/components/GoogleCalendarButton";
 import {
   Sheet,
   SheetContent,
@@ -138,6 +139,7 @@ export function ReminderCard({
               </SheetHeader>
               <div className="mt-5 grid gap-3">
                 {hasPayment ? <PayNowButtons shortcut={{ ...reminder, title: reminder.title }} showCopy /> : null}
+                <GoogleCalendarButton event={{ title: reminder.title, start: occurrence, description: reminder.description }} />
                 <Button variant="outline" className="h-12 justify-start" onClick={downloadIcs}>
                   <CalendarPlus className="size-4" aria-hidden /> {t("home.addToCalendar")}
                 </Button>
