@@ -1,7 +1,7 @@
 # Roadmap
 
 - [x] Add bilingual manual Google Calendar links to reminder actions and family milestones, preserving calendar downloads.
-- [ ] Verify calendar link parameters and signed-in reminder/milestone actions.
+- [x] Verify calendar link parameters, signed-in reminder/milestone actions with a temporary test user, and mobile layout; Google Calendar's actual Save remains user-confirmed.
 
 - [x] Replace the authenticated tab bar and add the Orders destination.
 - [x] Move Calendar access to People and Profile access to the Today avatar.
