@@ -1,11 +1,12 @@
 ﻿import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { CalendarDays, ChevronDown, Mic, PartyPopper, Pill, Heart, Sparkles } from "lucide-react";
+import { CalendarDays, ChevronDown, PartyPopper, Pill, Heart, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/AppShell";
 import { AskAssistant } from "@/components/AskAssistant";
 import { ReminderCard } from "@/components/ReminderCard";
+import { VoiceReminderDrawer } from "@/components/VoiceReminderDrawer";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { supabase } from "@/integrations/supabase/client";
@@ -222,18 +223,7 @@ function HomePage() {
             <Button asChild size="lg" className="h-14 flex-1 rounded-2xl text-base font-semibold shadow-lifted">
               <Link to="/reminders/new" search={{}}>+ Add Reminders</Link>
             </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="bg-card shadow-card h-14 shrink-0 rounded-2xl px-4"
-              aria-label={t("reminders.voiceTitle")}
-              title={t("reminders.voiceTitle")}
-            >
-              <Link to="/reminders/new" search={{}}>
-                <Mic className="size-5" aria-hidden />
-              </Link>
-            </Button>
+            <VoiceReminderDrawer />
           </div>
         </div>
 

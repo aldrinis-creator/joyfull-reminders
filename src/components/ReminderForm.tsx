@@ -21,6 +21,7 @@ import { useT } from "@/hooks/useLanguage";
 import { isValidUpiId, safePaymentUrl } from "@/lib/pay-link";
 import { GoogleCalendarButton } from "@/components/GoogleCalendarButton";
 import { VoiceReminderButton } from "@/components/VoiceReminderButton";
+import { consumePendingVoiceReminder } from "@/lib/voice-reminder-draft";
 
 import type { ParsedReminder } from "@/lib/voice-reminder.schemas";
 
@@ -81,18 +82,23 @@ export function ReminderForm({
   const { data: members } = useFamilyMembers();
 
   const initial = existing ? localParts(existing.due_at) : null;
+  const [voiceDraft] = useState(() => (existing ? null : consumePendingVoiceReminder()));
 
-  const [title, setTitle] = useState(existing?.title ?? "");
+  const [title, setTitle] = useState(existing?.title ?? voiceDraft?.title?.slice(0, 120) ?? "");
   const [category, setCategory] = useState<ReminderCategory>(
-    normalizeCategory(existing?.category ?? "personal_family"),
+    normalizeCategory(existing?.category ?? voiceDraft?.category ?? "personal_family"),
   );
-  const [description, setDescription] = useState(existing?.description ?? "");
+  const [description, setDescription] = useState(
+    existing?.description ?? voiceDraft?.description?.slice(0, 1000) ?? "",
+  );
   const [audioPath, setAudioPath] = useState<string | null>(null);
   const [dueDate, setDueDate] = useState(
-    initial?.date ?? defaultDate ?? new Date().toISOString().slice(0, 10),
+    initial?.date ?? voiceDraft?.date ?? defaultDate ?? new Date().toISOString().slice(0, 10),
   );
-  const [dueTime, setDueTime] = useState(initial?.time ?? "09:00");
-  const [recurrence, setRecurrence] = useState<RecurrenceKind>(existing?.recurrence ?? "once");
+  const [dueTime, setDueTime] = useState(initial?.time ?? voiceDraft?.time ?? "09:00");
+  const [recurrence, setRecurrence] = useState<RecurrenceKind>(
+    existing?.recurrence ?? voiceDraft?.recurrence ?? "once",
+  );
   const [intervalDays, setIntervalDays] = useState(
     existing?.recurrence_interval_days ? String(existing.recurrence_interval_days) : "30",
   );
@@ -105,17 +111,29 @@ export function ReminderForm({
   const [alerts, setAlerts] = useState<number[]>(existingAlerts ?? [1440, 0]);
   const [paymentUrl, setPaymentUrl] = useState(existing?.payment_url ?? "");
   const [upiId, setUpiId] = useState(existing?.upi_id ?? "");
-  const [upiPayee, setUpiPayee] = useState(existing?.upi_payee_name ?? "");
+  const [upiPayee, setUpiPayee] = useState(
+    existing?.upi_payee_name ?? voiceDraft?.upiPayeeName ?? "",
+  );
   const [payAmount, setPayAmount] = useState(
-    existing?.payment_amount != null ? String(existing.payment_amount) : "",
+    existing?.payment_amount != null
+      ? String(existing.payment_amount)
+      : voiceDraft?.paymentAmount
+        ? String(voiceDraft.paymentAmount)
+        : "",
   );
   const [occasionKind, setOccasionKind] = useState<SpecialDateKind>(
     existing?.occasion_kind ?? "birthday",
   );
-  const [location, setLocation] = useState(existing?.location ?? "");
-  const [participants, setParticipants] = useState(existing?.participants ?? "");
-  const [vehicleNumber, setVehicleNumber] = useState(existing?.vehicle_number ?? "");
-  const [institution, setInstitution] = useState(existing?.institution ?? "");
+  const [location, setLocation] = useState(existing?.location ?? voiceDraft?.location ?? "");
+  const [participants, setParticipants] = useState(
+    existing?.participants ?? voiceDraft?.participants ?? "",
+  );
+  const [vehicleNumber, setVehicleNumber] = useState(
+    existing?.vehicle_number ?? voiceDraft?.vehicleNumber ?? "",
+  );
+  const [institution, setInstitution] = useState(
+    existing?.institution ?? voiceDraft?.institution ?? "",
+  );
   const [saving, setSaving] = useState(false);
 
   const fields = categoryFields(category);

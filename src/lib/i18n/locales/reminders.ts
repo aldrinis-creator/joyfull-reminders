@@ -80,6 +80,8 @@ const reminders: Namespace = {
     voiceDenied: "Microphone access was blocked. Allow it in your browser settings.",
     voiceError: "Voice input didn't work. Please type it instead.",
     voiceRetry: "Try again",
+    voiceEditDetails: "Review & edit",
+    voiceTypeInstead: "Type it instead",
 
     // Document scan
     scanTitle: "Scan a bill or document",
@@ -214,6 +216,8 @@ const reminders: Namespace = {
     voiceDenied: "माइक्रोफ़ोन की अनुमति नहीं मिली। ब्राउज़र सेटिंग में इसे चालू कीजिए।",
     voiceError: "वॉइस इनपुट काम नहीं किया। कृपया टाइप कर लीजिए।",
     voiceRetry: "फिर कोशिश करें",
+    voiceEditDetails: "जाँचें और बदलें",
+    voiceTypeInstead: "टाइप करके लिखें",
 
     scanTitle: "बिल या दस्तावेज़ स्कैन कीजिए",
     scanHint: "बिल, पॉलिसी या फ़ॉर्म की फ़ोटो लीजिए — जो पढ़ पाएँगे, भर देंगे।",
