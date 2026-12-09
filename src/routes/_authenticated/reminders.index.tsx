@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ChevronRight, Search } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/AppShell";
+import { GoogleCalendarButton } from "@/components/GoogleCalendarButton";
 import { ReminderCard } from "@/components/ReminderCard";
 
 import { Input } from "@/components/ui/input";
@@ -371,27 +372,37 @@ function ReminderRow({ item, memberName }: { item: Item; memberName?: string | u
     .join(" · ");
 
   return (
-    <Link
-      to="/reminders/$reminderId/edit"
-      params={{ reminderId: reminder.id }}
+    <div
       className={cn(
-        "shadow-card flex items-center gap-3 rounded-[22px] px-4 py-3",
+        "shadow-card rounded-[22px] px-4 py-3",
         isFamily ? "bg-accent-100" : "bg-card",
       )}
     >
-      <div className="w-8 shrink-0 text-center">
-        <p className="text-[16px] font-semibold leading-none">{occurrence.getDate()}</p>
-        <p className="text-muted-foreground mt-1 text-[9.5px] font-semibold uppercase">
-          {occurrence.toLocaleDateString(activeLocale(), { weekday: "short" })}
-        </p>
+      <Link
+        to="/reminders/$reminderId/edit"
+        params={{ reminderId: reminder.id }}
+        className="flex items-center gap-3"
+      >
+        <div className="w-8 shrink-0 text-center">
+          <p className="text-[16px] font-semibold leading-none">{occurrence.getDate()}</p>
+          <p className="text-muted-foreground mt-1 text-[9.5px] font-semibold uppercase">
+            {occurrence.toLocaleDateString(activeLocale(), { weekday: "short" })}
+          </p>
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-[15.5px] font-semibold">{reminder.title}</p>
+          {meta ? <p className="text-foreground/55 truncate text-[12.5px]">{meta}</p> : null}
+        </div>
+        <span className="text-muted-foreground shrink-0 text-[11px] font-semibold uppercase">
+          {categoryShortLabel(reminder.category)}
+        </span>
+      </Link>
+      <div className="mt-2.5 pl-11">
+        <GoogleCalendarButton
+          compact
+          event={{ title: reminder.title, start: occurrence, description: reminder.description }}
+        />
       </div>
-      <div className="min-w-0 flex-1">
-        <p className="truncate text-[15.5px] font-semibold">{reminder.title}</p>
-        {meta ? <p className="text-foreground/55 truncate text-[12.5px]">{meta}</p> : null}
-      </div>
-      <span className="text-muted-foreground shrink-0 text-[11px] font-semibold uppercase">
-        {categoryShortLabel(reminder.category)}
-      </span>
-    </Link>
+    </div>
   );
 }

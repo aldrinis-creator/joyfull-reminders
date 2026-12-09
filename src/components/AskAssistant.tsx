@@ -13,6 +13,12 @@ import {
 } from "@/components/ui/drawer";
 import { useLanguage, useT } from "@/hooks/useLanguage";
 import { askAssistant } from "@/lib/assistant.functions";
+import {
+  blobToBase64,
+  createMediaRecorder,
+  isMediaRecorderSupported,
+  pickAudioMimeType,
+} from "@/lib/audio-recording";
 import { transcribeSpeech } from "@/lib/voice.functions";
 
 type Message = { role: "user" | "assistant"; text: string };
@@ -22,26 +28,6 @@ type VoiceState = "off" | "listening" | "transcribing" | "thinking";
 const SILENCE_MS = 3000;
 const NO_SPEECH_MS = 9000;
 const MAX_TURN_MS = 30000;
-
-function blobToBase64(blob: Blob): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onerror = () => reject(new Error("read failed"));
-    reader.onload = () => {
-      const result = String(reader.result ?? "");
-      resolve(result.slice(result.indexOf(",") + 1));
-    };
-    reader.readAsDataURL(blob);
-  });
-}
-
-function pickMimeType(): string {
-  if (typeof MediaRecorder === "undefined") return "";
-  for (const type of ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"]) {
-    if (MediaRecorder.isTypeSupported(type)) return type;
-  }
-  return "";
-}
 
 export function AskAssistant() {
   const t = useT();
@@ -69,11 +55,7 @@ export function AskAssistant() {
   }, [messages]);
 
   useEffect(() => {
-    setMicSupported(
-      typeof navigator !== "undefined" &&
-        !!navigator.mediaDevices?.getUserMedia &&
-        typeof MediaRecorder !== "undefined",
-    );
+    setMicSupported(isMediaRecorderSupported());
     return () => stopEverything();
   }, []);
 
@@ -150,8 +132,8 @@ export function AskAssistant() {
     }
     streamRef.current = stream;
 
-    const mimeType = pickMimeType();
-    const recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+    const mimeType = pickAudioMimeType();
+    const recorder = createMediaRecorder(stream, mimeType);
     
     recorderRef.current = recorder;
     const chunks: Blob[] = [];

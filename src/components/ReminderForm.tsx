@@ -19,6 +19,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useFamilyMembers } from "@/lib/queries";
 import { useT } from "@/hooks/useLanguage";
 import { isValidUpiId, safePaymentUrl } from "@/lib/pay-link";
+import { GoogleCalendarButton } from "@/components/GoogleCalendarButton";
 import { VoiceReminderButton } from "@/components/VoiceReminderButton";
 
 import type { ParsedReminder } from "@/lib/voice-reminder.schemas";
@@ -578,6 +579,19 @@ export function ReminderForm({
       <Button type="submit" size="lg" className="h-15 w-full text-lg" disabled={saving}>
         {saving ? t("saving") : existing ? t("reminders.updateCta") : t("reminders.saveCta")}
       </Button>
+
+      {existing ? (
+        <GoogleCalendarButton
+          event={{
+            title: title.trim() || existing.title,
+            start: Number.isNaN(new Date(`${dueDate}T${dueTime}`).getTime())
+              ? new Date(existing.due_at)
+              : new Date(`${dueDate}T${dueTime}`),
+            description: description.trim() || null,
+          }}
+          className="w-full justify-center"
+        />
+      ) : null}
     </form>
   );
 }

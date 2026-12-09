@@ -1,7 +1,7 @@
 ﻿import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { CalendarDays, ChevronDown, PartyPopper, Pill, Heart, Sparkles } from "lucide-react";
+import { CalendarDays, ChevronDown, Mic, PartyPopper, Pill, Heart, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/AppShell";
 import { AskAssistant } from "@/components/AskAssistant";
@@ -218,9 +218,23 @@ function HomePage() {
             <span>Mitr says: "{MITR_QUOTES[Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 1000 / 60 / 60 / 24) % MITR_QUOTES.length]}"</span>
           </div>
           
-          <Button asChild size="lg" className="w-full h-14 rounded-2xl text-base font-semibold shadow-lifted">
-            <Link to="/reminders/new" search={{}}>+ Add Reminders</Link>
-          </Button>
+          <div className="flex items-center gap-2.5">
+            <Button asChild size="lg" className="h-14 flex-1 rounded-2xl text-base font-semibold shadow-lifted">
+              <Link to="/reminders/new" search={{}}>+ Add Reminders</Link>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="bg-card shadow-card h-14 shrink-0 rounded-2xl px-4"
+              aria-label={t("reminders.voiceTitle")}
+              title={t("reminders.voiceTitle")}
+            >
+              <Link to="/reminders/new" search={{}}>
+                <Mic className="size-5" aria-hidden />
+              </Link>
+            </Button>
+          </div>
         </div>
 
         {isLoading ? (
@@ -277,7 +291,12 @@ function HomePage() {
                 variant="outline"
                 onClick={() => setShowSchedule((v) => !v)}
                 aria-expanded={showSchedule}
-                className={cn("bg-card shadow-card flex min-h-13 w-full items-center justify-between rounded-[26px] px-5 py-4 text-left font-semibold transition-all", todayItems.some(i => i.reminder?.category === 'appointment') && !showSchedule ? "animate-pulse shadow-[0_0_15px_rgba(220,38,38,0.6)] border-red-200 text-red-600" : "")}
+                className={cn(
+                  "bg-card shadow-card flex min-h-13 w-full items-center justify-between rounded-[26px] px-5 py-4 text-left font-semibold transition-all",
+                  todayItems.some((i) => i.reminder?.category === "appointment" || i.reminder?.category === "meeting") && !showSchedule
+                    ? "animate-pulse shadow-[0_0_15px_rgba(220,38,38,0.6)] border-red-200"
+                    : "",
+                )}
               >
                 Today's Schedule
                 <ChevronDown className={cn("size-5 transition-transform text-muted-foreground", showSchedule && "rotate-180")} aria-hidden />

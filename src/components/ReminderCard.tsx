@@ -177,16 +177,28 @@ export function ReminderCard({
         </div>
       </div>
 
-      <div className={cn("mt-4 flex items-center gap-3", isGiftable && "flex-wrap")}>
+      <div className="mt-4 flex flex-wrap items-center gap-3">
         {hasPayment ? (
           <div className="min-w-0 flex-1"><PayNowButtons shortcut={{ ...reminder, title: reminder.title }} showCopy={false} tone={tone === "overdue" ? "onDark" : "default"} /></div>
-        ) : isGiftable ? (
+        ) : null}
+        <GoogleCalendarButton
+          compact
+          event={{ title: reminder.title, start: occurrence, description: reminder.description }}
+          className={cn(
+            hasPayment && "order-3 w-full justify-center sm:w-auto",
+            isGiftable && !hasPayment && "order-1 mr-auto",
+            !hasPayment && !isGiftable && "mr-auto",
+            tone === "overdue" &&
+              "border-primary-foreground/35 bg-primary-foreground/10 text-primary-foreground hover:bg-primary-foreground/20 hover:text-primary-foreground",
+          )}
+        />
+        {isGiftable && !hasPayment ? (
           <Button asChild className="order-2 h-[46px] w-full">
             <Link to="/market" search={{ pin: giftMember?.pincode ?? undefined, for: giftMember?.id }}>
               <Gift className="size-4" aria-hidden /> {t("home.sendGift")}
             </Link>
           </Button>
-        ) : <span className="flex-1" />}
+        ) : null}
         {onComplete && !reminder.completed ? (
           <Button
             size="icon"

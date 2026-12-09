@@ -5,6 +5,7 @@ import { CalendarDays, Plus, Heart, Edit2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
 import { AppShell } from "@/components/AppShell";
+import { GoogleCalendarButton } from "@/components/GoogleCalendarButton";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PhoneField, isPhoneAcceptable, normalizePhone } from "@/components/PhoneField";
@@ -34,6 +35,7 @@ import { useT } from "@/hooks/useLanguage";
 import {
   SPECIAL_DATE_KINDS,
   formatDate,
+  localDayKey,
   nextAnniversary,
   relativeDay,
   turningAge,
@@ -150,49 +152,53 @@ function FamilyPage() {
               ? SPECIAL_DATE_KINDS.find((k) => k.value === next.kind)
               : undefined;
             return (
-              <Link
+              <div
                 key={m.id}
-                to="/family/$memberId"
-                params={{ memberId: m.id }}
-                className="bg-card shadow-card block rounded-3xl p-5 transition-transform active:scale-[0.99]"
+                className="bg-card shadow-card rounded-3xl p-5"
               >
                 <div className="flex items-start gap-4">
-                  <span className="gradient-cool text-primary-foreground flex size-14 shrink-0 items-center justify-center rounded-2xl text-xl font-bold">
-                    {m.full_name.slice(0, 1).toUpperCase()}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <h2 className="text-xl">{m.full_name}</h2>
-                    <p className="text-muted-foreground text-sm font-semibold">
-                      {t(`family.rel.${m.relationship}`)}
-                      {m.whatsapp_phone ? ` · ${m.whatsapp_phone}` : ""}
-                    </p>
-                    {next ? (
-                      <p className="mt-2 text-base">
-                        {kindMeta?.emoji} {next.title} · {formatDate(next.when)}
-                        {next.age ? ` · ${t("family.turning", { age: next.age })}` : ""}
+                  <Link
+                    to="/family/$memberId"
+                    params={{ memberId: m.id }}
+                    className="flex min-w-0 flex-1 items-start gap-4 transition-transform active:scale-[0.99]"
+                  >
+                    <span className="gradient-cool text-primary-foreground flex size-14 shrink-0 items-center justify-center rounded-2xl text-xl font-bold">
+                      {m.full_name.slice(0, 1).toUpperCase()}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <h2 className="text-xl">{m.full_name}</h2>
+                      <p className="text-muted-foreground text-sm font-semibold">
+                        {t(`family.rel.${m.relationship}`)}
+                        {m.whatsapp_phone ? ` · ${m.whatsapp_phone}` : ""}
                       </p>
-                    ) : (
-                      <p className="text-muted-foreground mt-2 text-sm">{t("family.noDates")}</p>
-                    )}
-                    {m.likes.length > 0 ? (
-                      <div className="mt-3 flex flex-wrap gap-1.5">
-                        {m.likes.slice(0, 4).map((like) => (
-                          <span
-                            key={like}
-                            className="bg-muted rounded-full px-2.5 py-1 text-xs font-semibold"
-                          >
-                            {like}
-                          </span>
-                        ))}
-                      </div>
-                    ) : null}
-                  </div>
+                      {next ? (
+                        <p className="mt-2 text-base">
+                          {kindMeta?.emoji} {next.title} · {formatDate(next.when)}
+                          {next.age ? ` · ${t("family.turning", { age: next.age })}` : ""}
+                        </p>
+                      ) : (
+                        <p className="text-muted-foreground mt-2 text-sm">{t("family.noDates")}</p>
+                      )}
+                      {m.likes.length > 0 ? (
+                        <div className="mt-3 flex flex-wrap gap-1.5">
+                          {m.likes.slice(0, 4).map((like) => (
+                            <span
+                              key={like}
+                              className="bg-muted rounded-full px-2.5 py-1 text-xs font-semibold"
+                            >
+                              {like}
+                            </span>
+                          ))}
+                        </div>
+                      ) : null}
+                    </div>
+                  </Link>
                   <div className="flex flex-col items-end gap-2">
-                    <div className="flex gap-1" onClick={(e) => e.preventDefault()}>
+                    <div className="flex gap-1">
                       <EditMemberDialog member={m} />
                       <button
-                        onClick={async (e) => {
-                          e.preventDefault();
+                        type="button"
+                        onClick={async () => {
                           if (!confirm(t("family.confirmDelete") || "Delete this member?")) return;
                           await supabase.from("family_members").delete().eq("id", m.id);
                           void queryClient.invalidateQueries({ queryKey: ["family_members"] });
@@ -210,7 +216,18 @@ function FamilyPage() {
                     ) : null}
                   </div>
                 </div>
-              </Link>
+                {next ? (
+                  <div className="mt-3 pl-[72px]">
+                    <GoogleCalendarButton
+                      compact
+                      event={{
+                        title: next.title,
+                        date: localDayKey(next.when),
+                      }}
+                    />
+                  </div>
+                ) : null}
+              </div>
             );
           })}
         </div>
